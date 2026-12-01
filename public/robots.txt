@@ -1,5 +1,5 @@
-# https://mreneewilliams.com
+# https://michellewilliams.dev
 User-agent: *
 Allow: /
 
-Sitemap: https://mreneewilliams.com/sitemap.xml
+Sitemap: https://michellewilliams.dev/sitemap.xml
