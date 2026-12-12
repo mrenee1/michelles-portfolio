@@ -9,7 +9,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /** Production site origin (canonical URLs, Open Graph). */
-export const SITE_ORIGIN = "https://mreneewilliams.com";
+export const SITE_ORIGIN = "https://michellewilliams.dev";
 
 const BRAND = "Michelle Williams";
 
