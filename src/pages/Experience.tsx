@@ -261,7 +261,7 @@ export default function Experience() {
               <span className="section-label-line" />
               <span className="section-label-text">Stack</span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-headline font-bold mb-8">What I build with</h2>
+            <h2 className="text-2xl md:text-3xl font-headline font-bold mb-8 text-white">What I build with</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               {STACK.map((group, i) => (
                 <motion.div
