@@ -9,6 +9,12 @@ import { StatusBadge } from "@/src/components/StatusBadge";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
+/** First sentence of a description, without regex lookbehind (unsupported in Safari before 16.4). */
+function firstSentence(text: string) {
+  const end = text.indexOf(". ");
+  return end === -1 ? text : text.slice(0, end + 1);
+}
+
 export default function Home() {
   usePageMeta(undefined, SITE_DESCRIPTION);
 
@@ -279,7 +285,7 @@ export default function Home() {
                     {project.subtitle && <span className="text-on-surface-variant font-semibold text-base"> · {project.subtitle}</span>}
                   </h3>
                   <p className="text-on-surface-variant font-medium leading-relaxed text-[0.95rem]">
-                    {project.description.split(/(?<=\.)\s/)[0]}
+                    {firstSentence(project.description)}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.stack.slice(0, 3).map((s) => (
