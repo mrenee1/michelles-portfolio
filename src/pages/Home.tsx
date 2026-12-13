@@ -1,111 +1,132 @@
 import { motion } from "motion/react";
-import { ArrowRight, Target, Code2, Cpu, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePageMeta } from "@/src/lib/utils";
 import LightRays from "@/src/components/react-bits/LightRays";
+import { HERO, PROOF, WHO_I_AM, HOW_I_WORK, STACK, SITE_DESCRIPTION } from "@/src/content/profile";
+import { PROJECTS, STATUS_LABEL } from "@/src/content/projects";
+import { StatusBadge } from "@/src/components/StatusBadge";
 
-const pillars = [
-  {
-    title: "Brand Strategy",
-    description: "Positioning for authority, clarity, and market dominance.",
-    icon: <Target className="w-7 h-7" />,
-  },
-  {
-    title: "Web Design & Development",
-    description: "High-performance digital ecosystems built for conversion.",
-    icon: <Code2 className="w-7 h-7" />,
-  },
-  {
-    title: "Automation & Systems",
-    description: "Streamlining operations to scale without overhead.",
-    icon: <Cpu className="w-7 h-7" />,
-  },
-  {
-    title: "AI-Powered Systems",
-    description: "Custom AI solutions that sharpen decision-making and cut overhead.",
-    icon: <Zap className="w-7 h-7" />,
-  },
-];
-
-const growthSteps = [
-  { title: "Position the Brand", desc: "Define authority and market fit." },
-  { title: "Build the Experience", desc: "Create high-conversion digital homes." },
-  { title: "Streamline the Systems", desc: "Automate for scale and efficiency." },
-  { title: "Scale Revenue", desc: "Execute data-driven strategies that increase pipeline and close rates." },
-];
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Home() {
-  usePageMeta(undefined, "I'm Michelle Williams, a digital strategist, systems builder, and founder. 17+ years turning strategy, web development, automation, and AI into measurable business results.");
+  usePageMeta(undefined, SITE_DESCRIPTION);
+
+  const selected = PROJECTS.filter((p) => p.home);
+  const fluentIn = STACK.slice(0, 2).flatMap((g) => g.items);
 
   return (
-    <div className="pt-36 md:pt-44">
+    <div className="pt-32 md:pt-40">
       {/* ═══════════════════════════════════
           1. HERO
           ═══════════════════════════════════ */}
-      <section className="page-container mb-0 pb-28 md:pb-36">
-        <div className="max-w-[52rem]">
-          <h1 className="text-[clamp(2.75rem,7.5vw,5rem)] font-headline font-extrabold leading-[1.12] tracking-tight text-on-surface mb-8 text-balance break-words">
-            {["I", "design", "and", "build", "digital", "systems", "that", "drive"].map((word, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.4, delay: 0.12 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block mr-[0.27em]"
+      <section className="page-container pb-20 md:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-7 min-w-0">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease }}
+              className="section-label"
+            >
+              <span className="section-label-line" />
+              <span className="section-label-text">{HERO.eyebrow}</span>
+            </motion.div>
+            <h1 className="text-[clamp(2.6rem,6.4vw,4.75rem)] font-headline font-extrabold leading-[1.08] tracking-tight text-on-surface mb-8 text-balance break-words">
+              {HERO.lead.map((word, i) => (
+                <motion.span
+                  key={`lead-${i}`}
+                  initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.4, delay: 0.12 + i * 0.05, ease }}
+                  className="inline-block mr-[0.27em]"
+                >
+                  {word}
+                </motion.span>
+              ))}
+              {HERO.accent.map((word, i) => (
+                <motion.span
+                  key={`accent-${i}`}
+                  initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.45, delay: 0.5 + i * 0.06, ease }}
+                  className="inline-block mr-[0.27em] text-primary"
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </h1>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.85, ease }}
+              className="text-lg md:text-xl text-on-surface-variant font-medium leading-relaxed mb-10 max-w-2xl"
+            >
+              {HERO.sub}
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 1.05, ease }}
+              className="flex flex-wrap gap-4"
+            >
+              <Link to={HERO.primaryCta.to} className="btn-primary px-8 py-4 text-base">
+                {HERO.primaryCta.label} <ArrowRight className="w-5 h-5" />
+              </Link>
+              <Link
+                to={HERO.secondaryCta.to}
+                className="bg-surface-inverted text-white px-8 py-4 rounded-full font-bold text-base hover:bg-surface-inverted/90 transition-all duration-300"
               >
-                {word}
-              </motion.span>
-            ))}
-            {["revenue", "and", "real", "business", "growth."].map((word, i) => (
-              <motion.span
-                key={`accent-${i}`}
-                initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.45, delay: 0.52 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-block mr-[0.27em] text-primary"
-              >
-                {word}
-              </motion.span>
-            ))}
-          </h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="text-lg md:text-xl text-on-surface-variant font-medium leading-relaxed mb-14 max-w-2xl"
-          >
-            I've spent 17+ years in sales leadership, paired with a deep obsession for scalable technology, AI, and automation, and I turn that into systems that produce measurable results.
-          </motion.p>
+                {HERO.secondaryCta.label}
+              </Link>
+            </motion.div>
+          </div>
+
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-wrap gap-4"
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.3, ease }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <a
-              href="#live-work"
-              className="btn-primary px-8 py-4 text-base"
-            >
-              View Live Work <ArrowRight className="w-5 h-5" />
-            </a>
-            <Link
-              to="/contact"
-              className="bg-surface-inverted text-white px-8 py-4 rounded-full font-bold text-base hover:bg-surface-inverted/90 transition-all duration-300"
-            >
-              Let's Build Something
-            </Link>
+            <div className="relative w-full max-w-[22rem] lg:max-w-[24rem]">
+              <div className="absolute -inset-10 bg-primary/10 rounded-full blur-[90px] pointer-events-none" />
+              <div className="relative rounded-3xl overflow-hidden shadow-elevated bg-surface-card p-3 border border-border">
+                <img
+                  alt="Michelle Williams"
+                  className="w-full aspect-[4/5] object-cover rounded-2xl"
+                  src="/headshot.png"
+                />
+              </div>
+              <div className="absolute -bottom-5 -left-4 md:-left-8 bg-surface-inverted text-white rounded-2xl px-5 py-4 shadow-premium">
+                <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary mb-1">Based in</div>
+                <div className="font-headline font-bold text-sm">Yulee · Jacksonville, FL</div>
+              </div>
+            </div>
           </motion.div>
         </div>
+
+        {/* Proof strip */}
+        <motion.dl
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 1.2, ease }}
+          className="mt-20 md:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 border-t border-border pt-10"
+        >
+          {PROOF.map((stat) => (
+            <div key={stat.label}>
+              <dt className="sr-only">{stat.label}</dt>
+              <dd className="font-headline font-extrabold text-4xl md:text-5xl tracking-tight text-on-surface">{stat.value}</dd>
+              <dd className="mt-2 text-sm font-semibold text-on-surface-variant leading-snug">{stat.label}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </section>
 
       {/* ═══════════════════════════════════
           2. WHO I AM
           ═══════════════════════════════════ */}
-      <section className="relative overflow-x-clip border border-surface-inverted/14 bg-surface-inverted section-spacing dark:border-surface-inverted/30">
-        <div
-          className="pointer-events-none absolute inset-0 z-0 opacity-[0.48] dark:opacity-[0.4]"
-          aria-hidden
-        >
+      <section className="relative overflow-x-clip bg-surface-inverted section-spacing">
+        <div className="pointer-events-none absolute inset-0 z-0 opacity-[0.48] dark:opacity-[0.4]" aria-hidden>
           <LightRays
             raysOrigin="top-center"
             raysColor="#ff007a"
@@ -122,62 +143,39 @@ export default function Home() {
           />
         </div>
         <div className="page-container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1 }}
-              className="lg:col-span-4 flex justify-center"
-            >
-              <div className="relative w-full max-w-xs lg:max-w-none">
-                <div className="absolute -inset-12 bg-primary/8 rounded-full blur-[100px] pointer-events-none" />
-                <div className="relative rounded-2xl overflow-hidden shadow-elevated bg-surface-card p-3 border border-surface-inverted/12 dark:border-surface-inverted/25">
-                  <img
-                    alt="Michelle Williams"
-                    className="w-full aspect-[4/5] object-cover rounded-xl"
-                    src="/headshot.png"
-                  />
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="lg:col-span-8"
-            >
-              <div className="section-label mb-8">
-                <span className="section-label-text">Who I Am</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-headline font-bold leading-snug text-balance mb-8 text-white">
-                Operator. Builder. Strategist.
-              </h2>
-              <div className="space-y-6 text-lg font-medium leading-[1.8] text-white/88">
-                <p>
-                  My career started where business meets people: on the sales floor. In 17+ years I've led high-performing teams at Verizon, Best Buy, and Apple, and I've sold enterprise solutions at Comcast Business. That path gave me an uncommon skill set: I see a business from the customer's first touch all the way through the systems that power it.
-                </p>
-                <p>
-                  Today I work at the intersection of strategy, technology, and execution as the founder of Biz Boost Agency, a dedicated growth partner for founders and growing teams. I take businesses from research to launch to operations: strategy, brand, full-stack builds, AI agents, and automation, then hand owners the keys. Every system I architect is designed to do one thing: generate real, measurable revenue.
-                </p>
-              </div>
-              <div className="mt-8">
-                <Link
-                  to="/experience"
-                  className="inline-flex items-center gap-2 text-primary text-sm font-bold hover:gap-3 transition-all duration-300"
-                >
-                  Read the full story <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </motion.div>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="max-w-3xl"
+          >
+            <div className="section-label mb-8">
+              <span className="section-label-line" />
+              <span className="section-label-text">{WHO_I_AM.label}</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-headline font-bold leading-snug text-balance mb-8 text-white">
+              {WHO_I_AM.heading}
+            </h2>
+            <div className="space-y-6 text-lg font-medium leading-[1.8] text-white/88">
+              {WHO_I_AM.paragraphs.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
+            </div>
+            <div className="mt-8">
+              <Link
+                to={WHO_I_AM.link.to}
+                className="inline-flex items-center gap-2 text-primary text-sm font-bold hover:gap-3 transition-all duration-300"
+              >
+                {WHO_I_AM.link.label} <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════
-          3. WHAT I BRING
+          3. HOW I WORK
           ═══════════════════════════════════ */}
       <section className="section-spacing bg-gradient-to-b from-surface via-surface-blush/40 to-surface-blush dark:via-surface-container-low dark:to-surface-blush">
         <div className="page-container">
@@ -185,79 +183,37 @@ export default function Home() {
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-16 md:mb-24"
+            transition={{ duration: 0.35, ease }}
+            className="mb-14 md:mb-20 max-w-3xl"
           >
-            <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-headline font-bold leading-snug text-balance">
-              What I Bring
+            <div className="section-label">
+              <span className="section-label-line" />
+              <span className="section-label-text">{HOW_I_WORK.label}</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-headline font-bold leading-snug text-balance mb-4">
+              {HOW_I_WORK.heading}
             </h2>
+            <p className="text-lg text-on-surface-variant font-medium">{HOW_I_WORK.sub}</p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 items-stretch">
-            {pillars.map((pillar, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 items-stretch">
+            {HOW_I_WORK.moves.map((move, i) => (
               <motion.div
-                key={pillar.title}
+                key={move.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, delay: i * 0.08 }}
-                className="flex min-h-[15rem] flex-col group"
+                className="flex flex-col group"
               >
-                <motion.div className="pillar-glow-border h-full flex-1 rounded-2xl transition-[transform] duration-500 group-hover:-translate-y-0.5">
-                  <div className="pillar-glow-border__inner flex flex-col p-8 sm:p-10 lg:p-12">
-                    <div className="w-16 h-16 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-8 ring-1 ring-primary/15 group-hover:bg-primary group-hover:text-white group-hover:ring-primary/40 transition-all duration-500">
-                      {pillar.icon}
-                    </div>
-                    <h4 className="font-bold text-xl mb-3 leading-snug break-words">{pillar.title}</h4>
-                    <p className="text-on-surface-variant text-base font-medium leading-relaxed">
-                      {pillar.description}
+                <div className="pillar-glow-border h-full flex-1 rounded-2xl transition-[transform] duration-500 group-hover:-translate-y-0.5">
+                  <div className="pillar-glow-border__inner flex h-full flex-col p-7 lg:p-8">
+                    <div className="font-headline text-5xl font-black leading-none text-primary/80 mb-6">0{i + 1}</div>
+                    <h3 className="font-bold text-xl mb-3 leading-snug">{move.title}</h3>
+                    <p className="text-on-surface-variant text-[0.95rem] font-medium leading-relaxed">{move.desc}</p>
+                    <p className="mt-auto pt-6 text-sm leading-relaxed text-on-surface border-l-2 border-primary pl-4 italic">
+                      {move.proof}
                     </p>
-                  </div>
-                </motion.div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════
-          4. HOW I HELP BUSINESSES GROW
-          ═══════════════════════════════════ */}
-      <section className="bg-surface-inverted section-spacing">
-        <div className="page-container">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-16 md:mb-24"
-          >
-            <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-headline font-bold text-white leading-snug text-balance">
-              How I Help Businesses Grow
-            </h2>
-          </motion.div>
-          <div className="grid grid-cols-1 items-stretch sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-            {growthSteps.map((step, i) => (
-              <motion.div
-                key={step.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="flex min-h-[17rem] flex-col"
-              >
-                <div className="framework-glow-border h-full flex-1 rounded-2xl">
-                  <div className="framework-glow-border__inner flex flex-col space-y-5 p-8 lg:p-10">
-                    <div
-                      className="font-headline text-6xl font-black leading-tight text-white"
-                      style={{
-                        textShadow: "0 1px 3px rgba(0, 0, 0, 0.35)",
-                      }}
-                    >
-                      0{i + 1}
-                    </div>
-                    <h4 className="shrink-0 text-xl font-bold text-white break-words">{step.title}</h4>
-                    <p className="flex-1 text-base leading-relaxed text-white/55">{step.desc}</p>
                   </div>
                 </div>
               </motion.div>
@@ -267,40 +223,99 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════
-          5. LIVE WORK CTA
+          4. SELECTED WORK
           ═══════════════════════════════════ */}
-      <section id="live-work" className="bg-surface-blush section-spacing">
-        <div className="page-container text-center">
+      <section id="live-work" className="section-spacing">
+        <div className="page-container">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto"
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.35, ease }}
+            className="mb-12 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
           >
-            <div className="section-label justify-center mb-8">
-              <span className="section-label-line" />
-              <span className="section-label-text">Live Work</span>
-              <span className="section-label-line" />
+            <div className="max-w-2xl">
+              <div className="section-label">
+                <span className="section-label-line" />
+                <span className="section-label-text">Selected Work</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-headline font-bold leading-snug text-balance">
+                Production apps, built from the inside of real businesses.
+              </h2>
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-[3.5rem] font-headline font-bold leading-snug text-balance mb-6">
-              Real systems. Real results.
-            </h2>
-            <p className="text-xl text-on-surface-variant font-medium leading-relaxed mb-12 max-w-2xl mx-auto">
-              From my own agency to AI-powered tools and enterprise platforms: see the live products and systems I've built for real businesses.
-            </p>
             <Link
               to="/projects"
-              className="btn-primary px-10 py-4 text-lg"
+              className="inline-flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all duration-300 shrink-0"
             >
-              View All Projects <ArrowRight className="w-5 h-5" />
+              All projects <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            {selected.map((project, i) => (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="group flex flex-col"
+              >
+                <Link to="/projects" className="relative block rounded-2xl overflow-hidden border border-border shadow-card bg-surface-card">
+                  <img
+                    src={project.preview}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    className="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute top-3 left-3">
+                    <StatusBadge status={project.status} />
+                  </span>
+                </Link>
+                <div className="pt-6">
+                  <div className="text-primary font-bold uppercase tracking-[0.2em] text-[11px] mb-2">{project.tag}</div>
+                  <h3 className="font-headline font-bold text-2xl mb-2">
+                    {project.title}
+                    {project.subtitle && <span className="text-on-surface-variant font-semibold text-base"> · {project.subtitle}</span>}
+                  </h3>
+                  <p className="text-on-surface-variant font-medium leading-relaxed text-[0.95rem]">
+                    {project.description.split(/(?<=\.)\s/)[0]}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.stack.slice(0, 3).map((s) => (
+                      <span key={s} className="text-[11px] font-bold px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-variant">{s}</span>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+          <p className="sr-only">Statuses: {Object.values(STATUS_LABEL).join(", ")}</p>
         </div>
       </section>
 
       {/* ═══════════════════════════════════
-          7. CTA
+          5. FLUENT IN
+          ═══════════════════════════════════ */}
+      <section className="bg-surface-blush py-14 md:py-16 border-y border-border">
+        <div className="page-container flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-12">
+          <div className="shrink-0 lg:w-56">
+            <div className="section-label mb-2">
+              <span className="section-label-line" />
+              <span className="section-label-text">Fluent in</span>
+            </div>
+            <p className="text-sm font-semibold text-on-surface-variant">Agentic AI and the clouds it runs on.</p>
+          </div>
+          <ul className="flex flex-wrap gap-2.5">
+            {fluentIn.map((item) => (
+              <li key={item} className="strategy-pill">{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════
+          6. CTA
           ═══════════════════════════════════ */}
       <section className="bg-surface-inverted section-spacing">
         <div className="page-container max-w-3xl mx-auto text-center">
@@ -308,16 +323,16 @@ export default function Home() {
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold mb-10 leading-[1.15] text-white text-balance"
+            transition={{ duration: 0.35, ease }}
+            className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold mb-6 leading-[1.15] text-white text-balance"
           >
-            Let's build something that moves your business forward.
+            Have a business worth getting obsessed with?
           </motion.h2>
-          <Link
-            to="/contact"
-            className="btn-primary px-12 py-5 text-lg"
-          >
-            Let's Build
+          <p className="text-white/70 text-lg font-medium mb-10 max-w-xl mx-auto">
+            Embedded engagements, AI training for your team, or a product you want built. Tell me what you're building.
+          </p>
+          <Link to="/contact" className="btn-primary px-12 py-5 text-lg">
+            Start a Conversation
           </Link>
         </div>
       </section>
