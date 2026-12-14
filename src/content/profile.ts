@@ -4,13 +4,13 @@
  */
 
 export const SITE_DESCRIPTION =
-  "Michelle Williams embeds with businesses as a technology partner: learns the operation in a week, builds the systems, trains the team, and leads the room. Founder of Biz Boost Agency, AI-certified, fluent in Google ADK, AWS, and Alibaba Cloud.";
+  "Michelle Williams designs and builds digital systems that drive revenue and real business growth: embedded technology partner, founder of Biz Boost Agency, AI-certified, fluent in Google ADK, AWS, and Alibaba Cloud.";
 
 export const HERO = {
   eyebrow: "Technology partner · Founder · Educator",
   /** Plain words, then the accent phrase, rendered word by word. */
-  lead: ["I", "learn", "your", "business", "in", "a", "week,"],
-  accent: ["then", "build", "what", "it", "needs."],
+  lead: ["I", "design", "and", "build", "digital", "systems", "that", "drive"],
+  accent: ["revenue", "and", "real", "business", "growth."],
   sub: "Embedded technology partner, founder of Biz Boost Agency, and a sales leader who turned 17 years of closing into systems. I map the operation to the sales process, build the platform or the agent, train the team, and lead the meetings that move the business forward.",
   primaryCta: { label: "See the Work", to: "/projects" },
   secondaryCta: { label: "Start a Conversation", to: "/contact" },
